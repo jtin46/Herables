@@ -1,0 +1,402 @@
+/* --- Gold & Dark Theme --- */
+:root {
+    --primary-color: #FFBF00; /* Vibrant Amber/Gold */
+    --secondary-color: #FFD700; /* Lighter Gold */
+    --dark-bg: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --secondary-text: #b3b3b3;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background: rgba(18, 18, 18, 0.8);
+    padding: 1rem 5%;
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+nav ul { 
+    list-style: none; 
+    display: flex; 
+    gap: 2rem; 
+}
+
+nav a { 
+    color: var(--text-color); 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: color 0.3s ease; 
+}
+
+nav a:hover, nav a.active { 
+    color: var(--primary-color); 
+}
+
+.nav-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.5rem; 
+}
+
+#auth-links, #user-info { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+}
+
+#username-display { 
+    font-weight: 600; 
+}
+
+.nav-button {
+    background: transparent; 
+    border: 1px solid var(--secondary-text);
+    color: var(--text-color); 
+    padding: 0.5rem 1rem;
+    border-radius: 50px; 
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-button.signup, .nav-button:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--dark-bg);
+}
+
+#logout-button { 
+    font-family: 'Poppins', sans-serif; 
+    font-size: 1rem; 
+}
+
+.cart-icon { 
+    font-size: 1.5rem; 
+    position: relative; 
+}
+
+#cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background: var(--primary-color);
+    color: var(--dark-bg);
+    border-radius: 50%;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* --- Hero Section (Smaller) --- */
+.hero {
+    height: 70vh;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center; 
+    animation: water-animation 15s ease infinite; 
+    text-align: center; 
+    padding: 0 5%;
+    background: linear-gradient(45deg, #3d2a00, #f1b637, #5a3c00, #392601);
+    background-size: 400% 400%;
+   
+}
+
+@keyframes water-animation { 
+    0% { background-position: 0% 50%; } 
+    50% { background-position: 100% 50%; } 
+    100% { background-position: 0% 50%; } 
+}
+.hero h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 1rem; 
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8); 
+}
+
+.hero p { 
+    font-size: 1.2rem; 
+    color: var(--secondary-text); 
+    margin-bottom: 2rem; 
+    max-width: 600px; 
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7); 
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover { 
+    transform: scale(1.05);
+    background-color: var(--secondary-color); 
+    color: var(--dark-bg);
+}
+
+/* --- Products with Fluid Border --- */
+.product-grid { 
+    padding: 4rem 5%; 
+    text-align: center; 
+}
+
+.product-grid h2 { 
+    font-size: 2.5rem; 
+    margin-bottom: 3rem; 
+}
+
+.products-container { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 2rem; 
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    z-index: -2;
+    /* Updated gradient to match theme */
+    background: conic-gradient(from 0deg, var(--primary-color), var(--secondary-color), transparent 30%, var(--primary-color));
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.product-card::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    background: var(--card-bg);
+    border-radius: 12px;
+}
+
+.product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(255, 191, 0, 0.2);
+}
+
+.product-card:hover::before {
+    animation-play-state: running;
+}
+
+@keyframes spin { 
+    from { transform: translate(-50%, -50%) rotate(0deg); } 
+    to { transform: translate(-50%, -50%) rotate(360deg); } 
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.product-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.add-to-cart {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+}
+
+/* --- About Us & Cart Page --- */
+.about-section, .cart-page {
+    padding: 4rem 10%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-section h2, .cart-page h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.contact-info { 
+    margin-top: 3rem; 
+    padding-top: 2rem; 
+    border-top: 1px solid var(--card-bg); 
+}
+
+/* Cart Specific Styles */
+#cart-items-container {
+    text-align: left;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 5px;
+    margin-right: 1rem;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.quantity-controls button, .remove-item {
+    background: var(--dark-bg);
+    color: var(--text-color);
+    border: 1px solid var(--secondary-text);
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+}
+.remove-item {
+    background: #ff4d4d;
+    border: none;
+    margin-left: 1rem;
+    border-radius: 4px;
+}
+
+#cart-total {
+    margin-top: 2rem;
+    text-align: right;
+}
+
+/* --- Auth Page Styles --- */
+.auth-container { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 2rem; 
+}
+
+.auth-form { 
+    background: var(--card-bg); 
+    padding: 2.5rem; 
+    border-radius: 15px; 
+    width: 100%; 
+    max-width: 400px; 
+    text-align: center; 
+}
+
+.auth-logo { 
+    display: block; 
+    margin-bottom: 1rem; 
+}
+
+.auth-form h2 { 
+    margin-bottom: 2rem; 
+}
+
+.form-group { 
+    text-align: left; 
+    margin-bottom: 1.5rem; 
+}
+
+.form-group label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    color: var(--secondary-text); 
+}
+
+.form-group input { 
+    width: 100%; 
+    padding: 0.8rem; 
+    background: var(--dark-bg); 
+    border: 1px solid var(--secondary-text); 
+    border-radius: 5px; 
+    color: var(--text-color); 
+    font-size: 1rem; 
+}
+
+.auth-form .cta-button { 
+    width: 100%; 
+    margin-top: 1rem; 
+}
+
+.error-text { 
+    color: #ff4d4d; 
+    margin-top: 1rem; 
+    min-height: 1.2em; 
+}
+
+.switch-form { 
+    margin-top: 1.5rem; 
+    color: var(--secondary-text); 
+}
+
+.switch-form a { 
+    color: var(--primary-color); 
+    text-decoration: none; 
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 2rem;
+    border-top: 1px solid var(--card-bg);
+}
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Herables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <form class="auth-form" id="signup-form">
+            <a href="/" class="auth-logo">
+                <svg width="150" height="50" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="40" font-family="Poppins, sans-serif" font-size="40" font-weight="bold" fill="white">Her<tspan fill="#FFBF00">a</tspan>bles</text>
+                </svg>
+            </a>
+            <h2>Create an Account</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="cta-button">Sign Up</button>
+            <p id="error-message" class="error-text"></p>
+            <p class="switch-form">Already have an account? <a href="/login.html">Login</a></p>
+        </form>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>
